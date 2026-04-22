@@ -1,0 +1,67 @@
+{
+  "name": "Character",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string",
+      "description": "Reference to the book"
+    },
+    "name": {
+      "type": "string",
+      "description": "Full name"
+    },
+    "nicknames": {
+      "type": "string"
+    },
+    "age": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "Protagonista",
+        "Antagonista",
+        "Secund\u00e1rio",
+        "Figurante"
+      ],
+      "default": "Secund\u00e1rio"
+    },
+    "physical_description": {
+      "type": "string"
+    },
+    "personality": {
+      "type": "string"
+    },
+    "motivation": {
+      "type": "string"
+    },
+    "fear": {
+      "type": "string"
+    },
+    "secret": {
+      "type": "string"
+    },
+    "arc": {
+      "type": "string",
+      "description": "Character development arc"
+    },
+    "relationships": {
+      "type": "string",
+      "description": "Relationships with other characters"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-line summary"
+    }
+  },
+  "required": [
+    "book_id",
+    "name"
+  ]
+}

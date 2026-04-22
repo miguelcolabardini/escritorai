@@ -1,0 +1,52 @@
+{
+  "name": "Alert",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Meta de palavras",
+        "Prazo de cap\u00edtulo",
+        "Revis\u00e3o",
+        "Lembrete"
+      ],
+      "default": "Lembrete"
+    },
+    "message": {
+      "type": "string"
+    },
+    "trigger_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recurrence": {
+      "type": "string",
+      "enum": [
+        "\u00danica",
+        "Di\u00e1ria",
+        "Semanal"
+      ],
+      "default": "\u00danica"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "green"
+    }
+  },
+  "required": [
+    "message",
+    "type"
+  ]
+}

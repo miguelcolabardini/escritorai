@@ -1,0 +1,40 @@
+{
+  "name": "Goal",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Di\u00e1ria",
+        "Semanal",
+        "Sprint"
+      ],
+      "default": "Di\u00e1ria"
+    },
+    "word_count": {
+      "type": "number"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "achieved": {
+      "type": "boolean",
+      "default": false
+    },
+    "sprint_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "word_count"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Idea",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string",
+      "description": "Optional reference to a book"
+    },
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string",
+      "description": "Idea description"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "ia",
+        "manual"
+      ],
+      "default": "manual"
+    },
+    "genre": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "text"
+  ]
+}

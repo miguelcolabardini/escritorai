@@ -1,0 +1,28 @@
+{
+  "name": "WritingSession",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string"
+    },
+    "chapter_id": {
+      "type": "string"
+    },
+    "words_written": {
+      "type": "number",
+      "default": 0
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 0
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "book_id",
+    "date"
+  ]
+}

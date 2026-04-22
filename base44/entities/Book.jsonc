@@ -1,0 +1,74 @@
+{
+  "name": "Book",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Book title"
+    },
+    "genre": {
+      "type": "string",
+      "enum": [
+        "Romance",
+        "Fantasia",
+        "Fic\u00e7\u00e3o Cient\u00edfica",
+        "Terror",
+        "Thriller",
+        "N\u00e3o-fic\u00e7\u00e3o",
+        "Autoajuda",
+        "Infantil",
+        "Outro"
+      ],
+      "description": "Literary genre"
+    },
+    "synopsis": {
+      "type": "string",
+      "description": "Book synopsis"
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Target audience"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Rascunho",
+        "Em escrita",
+        "Revis\u00e3o",
+        "Conclu\u00eddo"
+      ],
+      "default": "Rascunho"
+    },
+    "word_goal": {
+      "type": "number",
+      "description": "Total word count goal"
+    },
+    "target_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Target completion date"
+    },
+    "cover_url": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "is_series": {
+      "type": "boolean",
+      "default": false
+    },
+    "series_name": {
+      "type": "string"
+    },
+    "series_volume": {
+      "type": "number"
+    },
+    "total_words": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "genre"
+  ]
+}
