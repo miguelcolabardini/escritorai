@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,74 +7,85 @@
 @layer base {
   :root {
     --font-inter: 'Inter', sans-serif;
-    --background: 220 14% 96%;
-    --foreground: 220 20% 10%;
+    --font-playfair: 'Playfair Display', serif;
+
+    /* Light theme – Blues & Jazz */
+    --background: 220 30% 97%;
+    --foreground: 220 40% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
+    --card-foreground: 220 40% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
-    --primary: 239 84% 67%;
+    --popover-foreground: 220 40% 10%;
+    --primary: 213 67% 32%;         /* Jazz Blue #1B4F8A */
     --primary-foreground: 0 0% 100%;
-    --secondary: 263 70% 58%;
+    --secondary: 43 52% 54%;        /* Gold #C9A84C */
     --secondary-foreground: 0 0% 100%;
-    --muted: 220 14% 92%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 38 92% 50%;
-    --accent-foreground: 0 0% 100%;
+    --muted: 220 20% 93%;
+    --muted-foreground: 220 14% 46%;
+    --accent: 43 52% 54%;           /* Gold accent */
+    --accent-foreground: 0 0% 10%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 239 84% 67%;
-    --chart-1: 239 84% 67%;
-    --chart-2: 263 70% 58%;
-    --chart-3: 38 92% 50%;
-    --chart-4: 160 60% 45%;
-    --chart-5: 340 75% 55%;
+    --border: 220 18% 88%;
+    --input: 220 18% 88%;
+    --ring: 213 67% 32%;
     --radius: 0.75rem;
+    --chart-1: 213 67% 32%;
+    --chart-2: 43 52% 54%;
+    --chart-3: 160 60% 40%;
+    --chart-4: 340 75% 55%;
+    --chart-5: 270 70% 55%;
+
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 220 20% 10%;
-    --sidebar-primary: 239 84% 67%;
+    --sidebar-foreground: 220 40% 10%;
+    --sidebar-primary: 213 67% 32%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 239 84% 96%;
-    --sidebar-accent-foreground: 239 84% 67%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 239 84% 67%;
+    --sidebar-accent: 213 67% 95%;
+    --sidebar-accent-foreground: 213 67% 32%;
+    --sidebar-border: 220 18% 88%;
+    --sidebar-ring: 213 67% 32%;
+
+    /* Grain texture */
+    --grain-opacity: 0.03;
   }
 
   .dark {
-    --background: 220 20% 7%;
-    --foreground: 220 14% 96%;
-    --card: 220 20% 10%;
-    --card-foreground: 220 14% 96%;
-    --popover: 220 20% 10%;
-    --popover-foreground: 220 14% 96%;
-    --primary: 239 84% 67%;
+    /* Dark theme – Jazz Night */
+    --background: 230 25% 8%;       /* #0F0F14 */
+    --foreground: 220 15% 90%;      /* #E5E7EB */
+    --card: 230 22% 12%;            /* #1A1A24 */
+    --card-foreground: 220 15% 90%;
+    --popover: 230 22% 12%;
+    --popover-foreground: 220 15% 90%;
+    --primary: 213 70% 55%;         /* brighter jazz blue in dark */
     --primary-foreground: 0 0% 100%;
-    --secondary: 263 70% 58%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 220 20% 14%;
-    --muted-foreground: 220 9% 60%;
-    --accent: 38 92% 50%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62% 30%;
+    --secondary: 43 55% 55%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 230 20% 16%;
+    --muted-foreground: 220 12% 58%;
+    --accent: 43 55% 55%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 62% 40%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 20% 18%;
-    --input: 220 20% 18%;
-    --ring: 239 84% 67%;
-    --chart-1: 239 84% 67%;
-    --chart-2: 263 70% 58%;
-    --chart-3: 38 92% 50%;
-    --chart-4: 160 60% 45%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 220 20% 10%;
-    --sidebar-foreground: 220 14% 96%;
-    --sidebar-primary: 239 84% 67%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 239 84% 15%;
-    --sidebar-accent-foreground: 239 84% 67%;
-    --sidebar-border: 220 20% 18%;
-    --sidebar-ring: 239 84% 67%;
+    --border: 230 20% 20%;          /* #2D2D3D */
+    --input: 230 20% 20%;
+    --ring: 213 70% 55%;
+    --chart-1: 213 70% 55%;
+    --chart-2: 43 55% 55%;
+    --chart-3: 160 60% 45%;
+    --chart-4: 340 75% 60%;
+    --chart-5: 270 70% 60%;
+
+    --sidebar-background: 230 22% 10%;
+    --sidebar-foreground: 220 15% 90%;
+    --sidebar-primary: 43 55% 55%;  /* gold active in dark */
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 213 67% 18%;
+    --sidebar-accent-foreground: 43 55% 60%;
+    --sidebar-border: 230 20% 18%;
+    --sidebar-ring: 213 70% 55%;
+
+    --grain-opacity: 0.06;
   }
 }
 
@@ -82,24 +93,40 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground font-inter;
+    position: relative;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+  }
+
+  h1, h2, h3 {
+    @apply font-playfair;
   }
 }
 
 /* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.3);
+  background: hsl(var(--muted-foreground) / 0.25);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
+  background: hsl(var(--muted-foreground) / 0.45);
 }
 
 /* React Quill overrides */
@@ -111,12 +138,30 @@
 .ql-toolbar {
   border: none !important;
   border-bottom: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--card));
 }
 .ql-editor {
-  min-height: 400px;
-  line-height: 1.8 !important;
-  padding: 2rem !important;
+  min-height: 500px;
+  line-height: 1.9 !important;
+  padding: 2.5rem 3rem !important;
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
 }
-.ql-editor:focus {
-  outline: none;
+.ql-editor:focus { outline: none; }
+
+/* Dark mode Quill */
+.dark .ql-picker-label,
+.dark .ql-picker-item,
+.dark .ql-stroke { stroke: hsl(var(--foreground)); }
+.dark .ql-fill { fill: hsl(var(--foreground)); }
+.dark .ql-picker-label { color: hsl(var(--foreground)); }
+
+/* Card shadow jazz style */
+.card-jazz {
+  box-shadow: 0 2px 12px 0 hsl(var(--primary) / 0.08),
+              0 1px 3px 0 hsl(var(--primary) / 0.05);
+}
+.dark .card-jazz {
+  box-shadow: 0 2px 16px 0 hsl(0 0% 0% / 0.4),
+              0 1px 4px 0 hsl(0 0% 0% / 0.2);
 }

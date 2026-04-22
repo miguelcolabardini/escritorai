@@ -1,0 +1,49 @@
+{
+  "name": "BetaComment",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string"
+    },
+    "book_id": {
+      "type": "string"
+    },
+    "chapter_id": {
+      "type": "string"
+    },
+    "paragraph_index": {
+      "type": "number"
+    },
+    "paragraph_text": {
+      "type": "string",
+      "description": "Snippet of the paragraph being commented on"
+    },
+    "reader_name": {
+      "type": "string"
+    },
+    "comment": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "geral",
+        "sugest\u00e3o",
+        "erro",
+        "elogio",
+        "confus\u00e3o"
+      ],
+      "default": "geral"
+    },
+    "is_resolved": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "session_id",
+    "chapter_id",
+    "comment",
+    "reader_name"
+  ]
+}

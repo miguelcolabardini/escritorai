@@ -2,10 +2,18 @@
 module.exports = {
   darkMode: ["class"],
   content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+  safelist: [
+    "bg-green-100","text-green-700","border-green-200",
+    "bg-amber-100","text-amber-700","border-amber-200",
+    "bg-red-100","text-red-700","border-red-200",
+    "bg-emerald-100","text-emerald-700","bg-emerald-50",
+    "fill-accent","text-accent",
+  ],
   theme: {
     extend: {
       fontFamily: {
         inter: ['var(--font-inter)'],
+        playfair: ['var(--font-playfair)'],
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -73,10 +81,15 @@ module.exports = {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' },
         },
+        'pulse-soft': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.6' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'pulse-soft': 'pulse-soft 2s ease-in-out infinite',
       },
     },
   },

@@ -5,9 +5,10 @@ import { base44 } from '@/api/base44Client';
 import ReactQuill from 'react-quill';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Save, Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowLeft, Maximize2, Minimize2, Download } from 'lucide-react';
 import ChapterPanel from '../components/editor/ChapterPanel';
 import AIPanel from '../components/editor/AIPanel';
+import ExportEpub from '../components/editor/ExportEpub';
 import { toast } from 'sonner';
 
 const quillModules = {
@@ -28,6 +29,7 @@ export default function Editor() {
   const [saveStatus, setSaveStatus] = useState('saved');
   const [showAI, setShowAI] = useState(true);
   const [focusMode, setFocusMode] = useState(false);
+  const [showExport, setShowExport] = useState(false);
   const saveTimerRef = useRef(null);
 
   const { data: book } = useQuery({
@@ -173,6 +175,9 @@ export default function Editor() {
             {saveStatus === 'saved' ? '✓ Salvo' : saveStatus === 'saving' ? '↻ Salvando...' : '● Não salvo'}
           </Badge>
           <span className="text-xs text-muted-foreground">{wordCount.toLocaleString()} palavras</span>
+          <Button variant="ghost" size="sm" onClick={() => setShowExport(true)} className="gap-1.5 text-xs">
+            <Download className="w-3.5 h-3.5" /> Exportar
+          </Button>
           <Button variant="ghost" size="sm" onClick={() => setFocusMode(true)} className="gap-1.5 text-xs">
             <Maximize2 className="w-3.5 h-3.5" /> Modo Foco
           </Button>
@@ -211,6 +216,13 @@ export default function Editor() {
           <AIPanel chapterContent={content} onInsert={handleInsertFromAI} />
         )}
       </div>
+
+      <ExportEpub
+        book={book}
+        chapters={chapters}
+        open={showExport}
+        onOpenChange={setShowExport}
+      />
     </div>
   );
 }

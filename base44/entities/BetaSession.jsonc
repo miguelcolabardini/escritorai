@@ -1,0 +1,52 @@
+{
+  "name": "BetaSession",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Session title shown to readers"
+    },
+    "description": {
+      "type": "string"
+    },
+    "password_hash": {
+      "type": "string",
+      "description": "Simple access password"
+    },
+    "public_token": {
+      "type": "string",
+      "description": "Unique URL token"
+    },
+    "chapter_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of chapter IDs shared"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "allow_comments": {
+      "type": "boolean",
+      "default": true
+    },
+    "views": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "book_id",
+    "title",
+    "public_token"
+  ]
+}
