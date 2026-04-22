@@ -5,9 +5,11 @@ import { base44 } from '@/api/base44Client';
 import ReactQuill from 'react-quill';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Maximize2, Minimize2, Download } from 'lucide-react';
+import { ArrowLeft, Maximize2, Minimize2, Download, Sparkles, Heart, ImageIcon } from 'lucide-react';
 import ChapterPanel from '../components/editor/ChapterPanel';
 import AIPanel from '../components/editor/AIPanel';
+import SentimentPanel from '../components/editor/SentimentPanel';
+import SceneVision from '../components/editor/SceneVision';
 import ExportEpub from '../components/editor/ExportEpub';
 import { toast } from 'sonner';
 
@@ -28,6 +30,7 @@ export default function Editor() {
   const [content, setContent] = useState('');
   const [saveStatus, setSaveStatus] = useState('saved');
   const [showAI, setShowAI] = useState(true);
+  const [activePanel, setActivePanel] = useState('ai'); // 'ai' | 'sentiment' | 'scenes'
   const [focusMode, setFocusMode] = useState(false);
   const [showExport, setShowExport] = useState(false);
   const saveTimerRef = useRef(null);
@@ -213,7 +216,41 @@ export default function Editor() {
         </div>
 
         {showAI && (
-          <AIPanel chapterContent={content} onInsert={handleInsertFromAI} />
+          <div className="w-72 border-l border-border bg-card flex flex-col h-full flex-shrink-0">
+            {/* Panel tab switcher */}
+            <div className="flex border-b border-border">
+              {[
+                { key: 'ai',        icon: Sparkles,  label: 'IA' },
+                { key: 'sentiment', icon: Heart,      label: 'Emoção' },
+                { key: 'scenes',    icon: ImageIcon,  label: 'Cenas' },
+              ].map(({ key, icon: Icon, label }) => (
+                <button
+                  key={key}
+                  onClick={() => setActivePanel(key)}
+                  className={`flex-1 flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition-colors border-b-2
+                    ${activePanel === key
+                      ? 'border-primary text-primary'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'}`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {/* Panel content */}
+            <div className="flex-1 overflow-hidden">
+              {activePanel === 'ai' && (
+                <AIPanel chapterContent={content} onInsert={handleInsertFromAI} embedded />
+              )}
+              {activePanel === 'sentiment' && (
+                <SentimentPanel chapterContent={content} chapterTitle={activeChapter?.title} />
+              )}
+              {activePanel === 'scenes' && (
+                <SceneVision chapterContent={content} chapterTitle={activeChapter?.title} />
+              )}
+            </div>
+          </div>
         )}
       </div>
 

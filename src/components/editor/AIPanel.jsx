@@ -16,7 +16,7 @@ const quickActions = [
   { label: 'Mudar tom', icon: Palette, prompt: 'Reescreva o seguinte trecho com um tom mais poético e literário:' },
 ];
 
-export default function AIPanel({ chapterContent, onInsert }) {
+export default function AIPanel({ chapterContent, onInsert, embedded = false }) {
   const [instruction, setInstruction] = useState('');
   const [aiResponse, setAiResponse] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -38,11 +38,13 @@ export default function AIPanel({ chapterContent, onInsert }) {
   };
 
   return (
-    <div className="w-72 border-l border-border bg-card flex flex-col h-full">
-      <div className="p-4 border-b border-border flex items-center gap-2">
-        <Sparkles className="w-4 h-4 text-primary" />
-        <h3 className="font-semibold text-sm">Assistente IA</h3>
-      </div>
+    <div className={embedded ? "flex flex-col h-full" : "w-72 border-l border-border bg-card flex flex-col h-full"}>
+      {!embedded && (
+        <div className="p-4 border-b border-border flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-primary" />
+          <h3 className="font-semibold text-sm">Assistente IA</h3>
+        </div>
+      )}
 
       <ScrollArea className="flex-1">
         <div className="p-4 space-y-4">
