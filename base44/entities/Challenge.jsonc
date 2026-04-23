@@ -1,0 +1,54 @@
+{
+  "name": "Challenge",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "7_dias",
+        "30_dias",
+        "capitulos",
+        "personalizado"
+      ]
+    },
+    "word_goal": {
+      "type": "number"
+    },
+    "chapter_goal": {
+      "type": "number"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "book_id": {
+      "type": "string"
+    },
+    "words_written": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "concluido",
+        "abandonado"
+      ],
+      "default": "ativo"
+    }
+  },
+  "required": [
+    "title",
+    "type",
+    "start_date",
+    "end_date"
+  ]
+}

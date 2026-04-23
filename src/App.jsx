@@ -19,6 +19,8 @@ import Covers from './pages/Covers';
 import SettingsPage from './pages/SettingsPage';
 import BetaReaders from './pages/BetaReaders';
 import BetaReadPage from './pages/BetaReadPage';
+import Achievements from './pages/Achievements';
+import Challenges from './pages/Challenges';
 import AppLayout from './components/layout/AppLayout';
 
 const AuthenticatedApp = () => {
@@ -62,6 +64,8 @@ const AuthenticatedApp = () => {
         <Route path="/calendar" element={<EditorialCalendar />} />
         <Route path="/covers" element={<Covers />} />
         <Route path="/beta-readers" element={<BetaReaders />} />
+        <Route path="/achievements" element={<Achievements />} />
+        <Route path="/challenges" element={<Challenges />} />
         <Route path="/settings" element={<SettingsPage />} />
       </Route>
 

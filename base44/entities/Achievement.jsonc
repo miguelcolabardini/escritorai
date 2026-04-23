@@ -1,0 +1,36 @@
+{
+  "name": "Achievement",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Unique achievement identifier"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "emoji": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "escrita",
+        "consistencia",
+        "criatividade",
+        "comunidade"
+      ]
+    },
+    "unlocked_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "key",
+    "title"
+  ]
+}

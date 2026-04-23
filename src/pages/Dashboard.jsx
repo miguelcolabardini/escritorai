@@ -6,6 +6,8 @@ import { FileText, BookOpen, Target, Flame } from 'lucide-react';
 import MetricCard from '../components/dashboard/MetricCard';
 import ContinueWriting from '../components/dashboard/ContinueWriting';
 import AlertsList from '../components/dashboard/AlertsList';
+import QuoteOfDay from '../components/dashboard/QuoteOfDay';
+import ActiveChallengeBanner from '../components/dashboard/ActiveChallengeBanner';
 
 export default function Dashboard() {
   const { user } = useOutletContext();
@@ -46,6 +48,12 @@ export default function Dashboard() {
         </h1>
         <p className="text-muted-foreground mt-1">Vamos escrever algo incrível hoje.</p>
       </div>
+
+      {/* Quote of Day */}
+      <QuoteOfDay genre={lastBook?.genre} />
+
+      {/* Active Challenge Banner */}
+      <ActiveChallengeBanner />
 
       {/* Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

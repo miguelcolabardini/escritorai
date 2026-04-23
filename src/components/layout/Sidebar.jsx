@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { 
   BookOpen, Lightbulb, Calendar, Users, Palette,
   Settings, Crown, ChevronLeft, ChevronRight, PenTool, LogOut,
-  Sun, Moon, Eye
+  Sun, Moon, Eye, Trophy, Swords
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -18,6 +18,8 @@ const navItems = [
   { path: '/characters', label: 'Personagens', icon: Users },
   { path: '/covers', label: 'Capas', icon: Palette },
   { path: '/beta-readers', label: 'Leitura Beta', icon: Eye },
+  { path: '/challenges', label: 'Desafios', icon: Swords },
+  { path: '/achievements', label: 'Conquistas', icon: Trophy },
   { path: '/settings', label: 'Configurações', icon: Settings },
 ];
 

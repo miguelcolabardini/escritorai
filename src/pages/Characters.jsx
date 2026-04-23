@@ -11,7 +11,8 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Plus, Users, Trash2, Pencil, Sparkles, Loader2 } from 'lucide-react';
+import { Plus, Users, Trash2, Pencil, Sparkles, Loader2, MessageCircle } from 'lucide-react';
+import CharacterChatDialog from '../components/characters/CharacterChatDialog';
 import { toast } from 'sonner';
 
 const roles = ['Protagonista', 'Antagonista', 'Secundário', 'Figurante'];
@@ -29,6 +30,7 @@ export default function Characters() {
   const [selectedBook, setSelectedBook] = useState('');
   const [analyzing, setAnalyzing] = useState(null);
   const [analysis, setAnalysis] = useState(null);
+  const [chatChar, setChatChar] = useState(null);
 
   const [form, setForm] = useState({
     name: '', nicknames: '', age: '', role: 'Secundário', physical_description: '',
@@ -148,6 +150,9 @@ Arco: ${char.arc}`;
                 <Button size="sm" variant="outline" className="gap-1 text-xs" onClick={() => analyzeCharacter(char)} disabled={analyzing === char.id}>
                   {analyzing === char.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />} IA
                 </Button>
+                <Button size="sm" variant="outline" className="gap-1 text-xs" onClick={() => setChatChar(char)}>
+                  <MessageCircle className="w-3 h-3" />
+                </Button>
                 <Button size="sm" variant="ghost" className="text-destructive" onClick={() => deleteMutation.mutate(char.id)}>
                   <Trash2 className="w-3 h-3" />
                 </Button>
@@ -166,6 +171,13 @@ Arco: ${char.arc}`;
           ))}
         </div>
       )}
+
+      <CharacterChatDialog
+        open={!!chatChar}
+        onOpenChange={v => !v && setChatChar(null)}
+        character={chatChar}
+        bookTitle={books.find(b => b.id === chatChar?.book_id)?.title}
+      />
 
       <Dialog open={showDialog} onOpenChange={setShowDialog}>
         <DialogContent className="max-w-lg max-h-[85vh]">

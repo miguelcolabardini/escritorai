@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Pencil, Trash2, BookOpen } from 'lucide-react';
+import { Pencil, Trash2, Sparkles } from 'lucide-react';
+import MarketingMaterialsDialog from './MarketingMaterialsDialog';
 
 const statusColors = {
   'Rascunho': 'bg-muted text-muted-foreground',
@@ -14,6 +15,7 @@ const statusColors = {
 };
 
 export default function BookCard({ book, onDelete }) {
+  const [showMarketing, setShowMarketing] = useState(false);
   const progress = book.word_goal > 0 ? Math.min(Math.round((book.total_words / book.word_goal) * 100), 100) : 0;
 
   return (
@@ -51,11 +53,19 @@ export default function BookCard({ book, onDelete }) {
               <Pencil className="w-3.5 h-3.5" /> Editar
             </Button>
           </Link>
+          <Button size="sm" variant="outline" title="Materiais de divulgação" onClick={() => setShowMarketing(true)}>
+            <Sparkles className="w-3.5 h-3.5 text-secondary" />
+          </Button>
           <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => onDelete(book.id)}>
             <Trash2 className="w-3.5 h-3.5" />
           </Button>
         </div>
       </div>
+      <MarketingMaterialsDialog
+        open={showMarketing}
+        onOpenChange={setShowMarketing}
+        book={book}
+      />
     </Card>
   );
 }
