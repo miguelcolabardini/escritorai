@@ -1,0 +1,45 @@
+{
+  "name": "DiaryEntry",
+  "type": "object",
+  "properties": {
+    "book_id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Entry date (YYYY-MM-DD)"
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "inspirado",
+        "neutro",
+        "bloqueado",
+        "em_chamas"
+      ],
+      "description": "Author mood for the day"
+    },
+    "words_written": {
+      "type": "number",
+      "default": 0
+    },
+    "note": {
+      "type": "string",
+      "description": "Private free-text note"
+    },
+    "hour": {
+      "type": "number",
+      "description": "Hour of the day when entry was made (0-23)"
+    },
+    "day_of_week": {
+      "type": "string",
+      "description": "Day of week in Portuguese"
+    }
+  },
+  "required": [
+    "book_id",
+    "date",
+    "mood"
+  ]
+}

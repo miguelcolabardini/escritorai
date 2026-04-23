@@ -5,11 +5,12 @@ import { base44 } from '@/api/base44Client';
 import ReactQuill from 'react-quill';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Maximize2, Minimize2, Download, Sparkles, Heart, ImageIcon } from 'lucide-react';
+import { ArrowLeft, Maximize2, Minimize2, Download, Sparkles, Heart, ImageIcon, BookHeart } from 'lucide-react';
 import ChapterPanel from '../components/editor/ChapterPanel';
 import AIPanel from '../components/editor/AIPanel';
 import SentimentPanel from '../components/editor/SentimentPanel';
 import SceneVision from '../components/editor/SceneVision';
+import DiaryPanel from '../components/editor/DiaryPanel';
 import ExportEpub from '../components/editor/ExportEpub';
 import { toast } from 'sonner';
 
@@ -220,9 +221,10 @@ export default function Editor() {
             {/* Panel tab switcher */}
             <div className="flex border-b border-border">
               {[
-                { key: 'ai',        icon: Sparkles,  label: 'IA' },
-                { key: 'sentiment', icon: Heart,      label: 'Emoção' },
-                { key: 'scenes',    icon: ImageIcon,  label: 'Cenas' },
+                { key: 'ai',        icon: Sparkles,   label: 'IA' },
+                { key: 'sentiment', icon: Heart,       label: 'Emoção' },
+                { key: 'scenes',    icon: ImageIcon,   label: 'Cenas' },
+                { key: 'diary',     icon: BookHeart,   label: 'Diário' },
               ].map(({ key, icon: Icon, label }) => (
                 <button
                   key={key}
@@ -248,6 +250,9 @@ export default function Editor() {
               )}
               {activePanel === 'scenes' && (
                 <SceneVision chapterContent={content} chapterTitle={activeChapter?.title} />
+              )}
+              {activePanel === 'diary' && (
+                <DiaryPanel bookId={bookId} todayWords={wordCount} />
               )}
             </div>
           </div>
